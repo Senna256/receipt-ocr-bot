@@ -1,0 +1,16 @@
+# Entorns i fitxers sensibles
+.env
+secrets/
+__pycache__/
+*.pyc
+
+# Dades i fitxers temporals
+data/
+receipts/
+*.log
+
+# Entorns i contenidors
+*.sqlite
+*.db
+.DS_Store
+

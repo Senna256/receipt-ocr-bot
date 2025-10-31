@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    container_name: receipt-backend
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      - receipt-mongo
+    volumes:
+      - ./receipts:/app/receipts
+
+  bot:
+    build: ./bot
+    container_name: receipt-bot
+    env_file: .env
+    depends_on:
+      - backend
+    volumes:
+      - ./receipts:/app/receipts
+
+  receipt-mongo:
+    image: mongo:7
+    container_name: receipt-mongo
+    ports:
+      - "27018:27017"
+    volumes:
+      - ./data/mongo:/data/db
